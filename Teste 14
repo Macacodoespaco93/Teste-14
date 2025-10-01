@@ -1,0 +1,8 @@
+class WebsiteUser(HttpUser):
+    @task
+    def search_products(self):
+        self.client.get("/api/v1/products?q=processador")
+    
+    @task(3)  # 3x mais frequente
+    def view_product_details(self):
+        self.client.get(f"/api/v1/products/{random_id}")
